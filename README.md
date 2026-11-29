@@ -1,20 +1,32 @@
-# 评教自动化分发包
+[![北师大研究生评教填写工具，提供 Agent Skill、桌面脚本和浏览器书签](docs/cover.jpg)](#选一个使用入口)
 
-北师大研究生评教系统的批量填写工具。三层方案操作门槛不同，能填的内容一样：
+<p align="center">
+  <strong><a href="#选一个使用入口">选择使用方式</a></strong>
+  · <a href="https://github.com/wfcsilence/bnu-pjxt-auto/archive/refs/heads/main.zip">下载 ZIP</a>
+  · <a href="https://github.com/wfcsilence/bnu-pjxt-auto/issues/new/choose">反馈</a>
+</p>
 
-> 默认：选择题全选「好」，三个填空依次「无」「无」「90」。三层都会先跟你确认，不会拿默认值直接提交。
+这是面向北师大研究生评教系统的填写工具。先选定要填的内容，再用 Agent Skill、桌面脚本或浏览器书签执行。选择题和三项填空由使用者设定，评教需先由本人登录。
 
-| 你是谁 | 用哪个 | 你要做的 | 自动化程度 |
-|--------|--------|----------|-----------|
-| 会用 WorkBuddy / Codex 等 AI 工具 | `L1_Agent用户/` | 把仓库链接发给 AI 装一次，之后一句「帮我评教」 | 全程自动 |
-| 会用命令行（Windows / macOS） | `L2_命令行用户/` | 双击一个文件，确认一次 | 一键批量 |
-| 完全不懂技术 | `L3_小白/` | 设定内容 → 拖一次书签，之后每门课点一下 | 单门一键（内容可自定） |
+## 选一个使用入口
 
-分发时**只发对应那一层文件夹**，不用整套发。
+| 入口 | 适合的用法 | 操作说明 |
+| --- | --- | --- |
+| **L1 · Agent Skill** | 在支持 Skill 的 AI 工具中设置选项和填空，由 Agent 在专用浏览器中执行 | [Skill 安装与使用](L1_Agent用户/安装与使用.md) |
+| **L2 · Windows / macOS** | 双击桌面脚本，在终端查看预览、确认后批量执行 | [选择桌面系统](L2_命令行用户/README.md) |
+| **L3 · 浏览器书签** | 生成书签后，在单门课程的填写页点击。可在生成时选择只填表或自动提交 | [书签使用说明](L3_小白/使用说明.md) |
+
+默认选项为「好」，三个填空依次为「无」「无」「90」。这些值都可以修改。确认前请核对实际要填写的内容，特别是是否启用书签自动提交。
 
 > **用 AI 的人不用手动装**：把仓库链接发给 WorkBuddy / Codex，说一句
 > 「把这个仓库里的 `L1_Agent用户/browser-form-automation` 装成 skill」，
 > 它会自己 clone 到 `~/.workbuddy/skills/` 并校验。给 Agent 看的完整指令在 [`AGENTS.md`](AGENTS.md)。
+
+## 书签配置界面
+
+[![本地书签安装页，可选择评价选项、编辑三个填空并设置是否自动提交](docs/screenshots/bookmark-setup.jpg)](docs/screenshots/bookmark-setup.jpg)
+
+截图来自 L3 随包提供的本地配置页。解压后可直接打开该 HTML，查看默认选项和书签设置。[书签配置文件](L3_小白/一键安装评教书签.html)
 
 ---
 
@@ -277,8 +289,14 @@ chrome 同理，macOS 用 ~/Library/Application Support/PJAuto/ChromeProfile
 
 | 角色 | 谁 |
 |------|-----|
-| 需求、验收口径、页面真实行为（「评完自动刷新回首页」的循环规律）、填写内容与最终提交 | wfcsilence |
+| 需求、验收口径、页面真实行为（「评完自动刷新回首页」的循环规律）、填写内容与最终提交 | [@wfcsilence](https://github.com/wfcsilence) |
 | 引擎实现、配方 JS、三层封装、文档 | WorkBuddy Agent（模型 DeepSeek-V4.1-Flash） |
+
+## 迭代与反馈
+
+项目从三种填写入口起步，随后完善了 Windows 批处理文件的换行保留、ZIP 安装说明、Agent 入口和 MIT 许可。[查看迭代记录](CHANGELOG.md)
+
+反馈时请注明 L1、L2 或 L3，以及操作系统、浏览器和出错步骤。截图和日志请遮去姓名、学号及课程等可识别信息。[打开反馈入口](https://github.com/wfcsilence/bnu-pjxt-auto/issues/new/choose)
 
 ## 许可
 
